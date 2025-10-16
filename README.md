@@ -2,12 +2,6 @@
 
 A full-stack web application for streaming RTSP video feeds with custom overlay management capabilities. Built with Python Flask, React, and MongoDB, featuring real-time RTSP to HLS conversion and dynamic overlay management.
 
-## 🌟 Demo
-
-![Livesitter Demo](https://via.placeholder.com/800x400?text=Livesitter+Demo+Screenshot)
-
-**Live Demo**: Enter any RTSP URL and start streaming with custom overlays in seconds!
-
 ## 🚀 Features
 
 - **🎥 RTSP Livestream Support**: Stream RTSP video feeds directly in the browser
@@ -840,7 +834,7 @@ We welcome contributions! Here's how to get started:
 ### Professional Support
 
 For commercial use or priority support:
-- 📧 Email: support@livesitter.dev
+- 📧 Email: ballavamshi26@gmail.com
 - 💼 Enterprise solutions available
 - 🔧 Custom development and integration
 
@@ -863,6 +857,6 @@ Special thanks to:
 
 Made with ❤️ for the streaming community
 
-[🚀 Live Demo](#) | [📚 Documentation](docs/) | [🐛 Report Bug](issues) | [💡 Request Feature](issues)
+[📚 Documentation](docs/) | [🐛 Report Bug](issues) | [💡 Request Feature](issues)
 
 </div>
