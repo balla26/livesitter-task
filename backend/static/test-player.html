@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Video.js HLS Test</title>
+    <link href="https://vjs.zencdn.net/8.6.1/video-js.css" rel="stylesheet">
+    <script src="https://vjs.zencdn.net/8.6.1/video.min.js"></script>
+</head>
+<body>
+    <h1>Direct Video.js HLS Test</h1>
+    
+    <video
+        id="test-player"
+        class="video-js vjs-default-skin"
+        controls
+        preload="auto"
+        width="640"
+        height="360"
+        data-setup="{}">
+    </video>
+
+    <div style="margin-top: 20px;">
+        <button onclick="loadHLS()">Load HLS Stream</button>
+        <button onclick="loadTestVideo()">Load Test Video</button>
+    </div>
+
+    <div id="status" style="margin-top: 20px; font-family: monospace;"></div>
+
+    <script>
+        var player = videojs('test-player');
+        var status = document.getElementById('status');
+
+        function log(message) {
+            console.log(message);
+            status.innerHTML += message + '<br>';
+        }
+
+        function loadHLS() {
+            log('Loading HLS stream from backend...');
+            player.src({
+                src: 'http://localhost:5000/api/stream/hls/stream.m3u8',
+                type: 'application/x-mpegURL'
+            });
+            
+            player.ready(() => {
+                log('Player ready');
+            });
+
+            player.on('loadstart', () => log('Load start'));
+            player.on('loadedmetadata', () => log('Metadata loaded'));
+            player.on('canplay', () => log('Can play'));
+            player.on('error', (e) => {
+                log('Error: ' + JSON.stringify(player.error()));
+            });
+        }
+
+        function loadTestVideo() {
+            log('Loading test video...');
+            // Use a simple test video
+            player.src({
+                src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+                type: 'video/mp4'
+            });
+        }
+
+        // Auto-load HLS on page load
+        setTimeout(loadHLS, 1000);
+    </script>
+</body>
+</html>

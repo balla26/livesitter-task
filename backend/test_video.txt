@@ -1,0 +1,2 @@
+# Test video file for streaming
+# This will be used instead of RTSP for testing
